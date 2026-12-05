@@ -67,8 +67,8 @@ LEADERSHIP_EXTRA = [
     ('CMU-Qatar MindCraft Workshop · Embassy of India', 'Jun – Nov 2024', 'Student Volunteer', 'Doha, Qatar', ['Assisted students with robotics activities; volunteered at the International Day of Yoga.']),
 ]
 
-HACK_LINE = ('12 hackathons, 5 won, 1 organised: FormulaTech Hacks 2026 (Waterloo; Winner, Ampere: AI for Motor Safety), '
-             'Reddit Game of the Day, SafeSpace Hacks, SLAY Hacks and Silicon Valley Buildathon (submitted), RevenueCat Shipaton, OpenCV AI Competition (AWS), Nebius x NVIDIA Global AI Hackathon, IBM BOB 2.0 (all 2026), '
+HACK_LINE = ('13 hackathons, 5 won, 1 organised: FormulaTech Hacks 2026 (Waterloo; Winner, Ampere: AI for Motor Safety), '
+             'Reddit Game of the Day, SafeSpace Hacks, SLAY Hacks, Silicon Valley Buildathon and Kiroween (submitted), RevenueCat Shipaton, OpenCV AI Competition (AWS), Nebius x NVIDIA Global AI Hackathon, IBM BOB 2.0 (all 2026), '
              'DPS MIS Doha (2025), Birla School (2024), CMU Qatar (2023).')
 
 # Which sections each version gets. Projects use data.RESUME_PROJECTS (key -> bullet count).

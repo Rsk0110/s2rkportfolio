@@ -175,8 +175,8 @@
         <h1>What I've <span class="gradient-text">built</span></h1>
         <p>Web apps, tools and hackathon projects — what each one does, why I made it, and how it's put together.</p>
         <div class="stats">
-          <div class="card stat"><div class="num gradient-text">14</div><div class="lbl">Projects built</div></div>
-          <div class="card stat"><div class="num gradient-text">12</div><div class="lbl">Hackathons</div></div>
+          <div class="card stat"><div class="num gradient-text">15</div><div class="lbl">Projects built</div></div>
+          <div class="card stat"><div class="num gradient-text">13</div><div class="lbl">Hackathons</div></div>
           <div class="card stat"><div class="num gradient-text">5</div><div class="lbl">Hackathon wins</div></div>
           <div class="card stat"><div class="num gradient-text">3</div><div class="lbl">Games shipped</div></div>
         </div>
@@ -421,6 +421,36 @@
             <div class="build-links"><a class="btn btn-primary btn-sm" href="https://rsk0110.github.io/pairly/" target="_blank" rel="noopener">Try it live ↗</a><a class="btn btn-ghost btn-sm" href="https://devpost.com/software/pairly" target="_blank" rel="noopener">View on Devpost ↗</a><a class="btn btn-ghost btn-sm" href="https://youtu.be/-P6NBaPsOCE" target="_blank" rel="noopener">Watch the demo ↗</a><button class="btn btn-ghost btn-sm" data-request="Pairly">🔒 Request source code</button></div>
           </article>
 
+          <article class="card build reveal" id="haunted-headcount">
+            <div class="build-top"><span class="kind">Web App · Hackathon · Submitted</span><span class="chip">Kiroween 2026</span></div>
+            <h3>Haunted Headcount</h3>
+            <p class="lead">Offices that track who is inside with a sign-in sheet never really know the number, because people forget to sign in and out, and in a fire that number matters most. Haunted Headcount counts automatically with phones as door sensors. Built in the Kiro IDE for Kiroween 2026 (Frankenstein category) and submitted; results come after judging.</p>
+            <div class="cols">
+              <div>
+                <h4>What it does</h4>
+                <ul>
+                  <li>Any phone becomes a door sensor: open a link, point the camera at the doorway and drag a counting line; crossing one way counts IN, the other way OUT</li>
+                  <li>Live "souls inside" dashboard with a capacity bar that turns amber then red, per-door IN/OUT, a live event log and today's entries by hour</li>
+                  <li>Emergency roll-call: a full-screen, printable count of who is still inside (button or press E)</li>
+                  <li>Daily CSV report of every crossing that opens in Excel; a demo mode walks simulated people through so it can be tried without a phone</li>
+                </ul>
+              </div>
+              <div>
+                <h4>How it's built</h4>
+                <ul>
+                  <li>Person detection runs on the phone (TensorFlow.js COCO-SSD) with centroid tracking across frames; only <code>{door, direction}</code> is sent, never images</li>
+                  <li>Python standard library only (no pip): <code>http.server</code> with Server-Sent Events for live updates, SQLite for the event log and saved state, thread-safe counting core</li>
+                  <li>The count never goes below zero (a correction is logged instead), resets at midnight, survives restarts, and an access key protects resets and reports</li>
+                  <li>Spec-driven in Kiro: steering files fix the rules (standard library only, no uploads), EARS-style requirements, a design and a task list worked through in order, plus hooks that run the tests on save</li>
+                  <li>33 tests, including randomized IN/OUT sequences checking the count never goes negative and always equals ins minus outs; they caught a bug where reloading state reset a door's totals</li>
+                </ul>
+              </div>
+            </div>
+            <div data-gallery="haunted-headcount"></div>
+            <div class="chips"><span class="chip">Python</span><span class="chip">SQLite</span><span class="chip">JavaScript</span><span class="chip">TensorFlow.js</span><span class="chip">Server-Sent Events</span><span class="chip">Kiro</span></div>
+            <div class="build-links"><a class="btn btn-primary btn-sm" href="https://devpost.com/software/haunted-headcount" target="_blank" rel="noopener">View on Devpost ↗</a><a class="btn btn-ghost btn-sm" href="https://youtu.be/3wJKHZUtwDg" target="_blank" rel="noopener">Watch the demo ↗</a><button class="btn btn-ghost btn-sm" data-request="Haunted Headcount">🔒 Request source code</button></div>
+          </article>
+
           <article class="card build reveal" id="second-look">
             <div class="build-top"><span class="kind">Web App</span><span class="chip">JavaScript</span></div>
             <h3>Second Look</h3>
@@ -660,6 +690,7 @@
     // Hackathon list — edit here
     const HACKS = [
       { name: "FormulaTech Hacks", yr: "2026", meta: "University of Waterloo", win: true },
+      { name: "Kiroween", yr: "2026", meta: "Online · Haunted Headcount (submitted)" },
       { name: "Silicon Valley Buildathon", yr: "2026", meta: "Online · Pairly (submitted)" },
       { name: "SLAY Hacks", yr: "2026", meta: "Online · Pip (submitted)" },
       { name: "SafeSpace Hacks", yr: "2026", meta: "Online · Steady (submitted)" },
@@ -846,6 +877,20 @@
     { "f": "pip-words.jpg", "c": "My words: every word you asked about, with its syllables" },
     { "f": "pip-practice.jpg", "c": "Flash-card practice: read it, then check" },
     { "f": "pip-mobile.jpg", "c": "On a phone" }
+   ]
+  }
+ ],
+ "haunted-headcount": [
+  {
+   "title": "Screenshots (demo mode, simulated crossings)",
+   "cls": "two",
+   "dir": "images/haunted-headcount/",
+   "items": [
+    { "f": "dashboard.jpg", "c": "Live dashboard: souls inside, capacity, per-door counts and crossings" },
+    { "f": "over-capacity.jpg", "c": "Over capacity: the bar turns red" },
+    { "f": "roll-call.jpg", "c": "Emergency roll-call: full-screen and printable" },
+    { "f": "phone-sensor.jpg", "c": "Phone as door sensor: drag the counting line (test camera feed)" },
+    { "f": "mobile-dashboard.jpg", "c": "Dashboard on a phone" }
    ]
   }
  ],

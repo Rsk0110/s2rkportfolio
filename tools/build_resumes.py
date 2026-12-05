@@ -197,6 +197,11 @@ PROJECTS = [
             'Finds and pairs socks in one photo with classic computer vision on raw pixels: an interpolated grid model of the floor colour with per-sock shadow correction, connected components, then colour, texture and shape descriptors per sock.',
             'Pairs chosen to minimise total distance, exactly for up to 16 socks (dynamic programming over subsets) and greedily with 2-swap improvement above that; weak matches are left unpaired instead of forced.',
             '28 tests on generated piles with known answers, including shadows and touching socks; 5 wrong pairs across 180 hard-scene piles (900 pairs), as unsure socks are left unpaired rather than guessed.']),
+    dict(key='haunted', date='Dec 2026', title='Haunted Headcount', stack='Python · SQLite · JavaScript · TensorFlow.js · Kiro',
+         sub='Kiroween 2026 entry (submitted, Frankenstein category): automatic building headcount with phones as door sensors', bullets=[
+            'Turns any phone into a door sensor: in-browser person detection (TensorFlow.js COCO-SSD) tracks people across a user-drawn line and sends only IN/OUT, never images.',
+            'Standard-library Python server (http.server, SQLite, Server-Sent Events) with per-door counts, capacity alerts, a printable emergency roll-call view and daily CSV reports.',
+            'Built spec-first in the Kiro IDE (steering rules, requirements, design, task list, test-on-save hooks); 33 tests, including randomized checks that the count never goes negative.']),
     dict(key='secondlook', date='Nov 2026', title='Second Look', stack='JavaScript · HTML/CSS · PWA',
          sub='On-device scam message checker · live on GitHub Pages', bullets=[
             'Explains why a pasted text or email looks like a scam: a rule engine with 11 weighted categories highlights the exact words, and a compound rule boosts the score when pressure and a request appear together.',
@@ -222,7 +227,7 @@ RESUME_PROJECTS = {   # project key -> number of bullets shown
     'general':   {'circuitguard': 3, 'whisper': 3, 'mun': 3, 'occupancy': 2},
     'coop':      {'circuitguard': 3, 'whisper': 3, 'mun': 3, 'occupancy': 2},
     'hackathon': {'circuitguard': 3, 'whisper': 3, 'smash': 2, 'mun': 2, 'occupancy': 2},
-    'full':      {'circuitguard': 3, 'whisper': 3, 'daydream': 2, 'lanternlight': 2, 'pip': 2, 'steady': 2, 'mun': 3, 'paypilot': 2, 'pairly': 2, 'secondlook': 2, 'occupancy': 3, 'smash': 2, 'tracknector': 2, 'corso': 2},
+    'full':      {'circuitguard': 3, 'whisper': 3, 'daydream': 2, 'lanternlight': 2, 'pip': 2, 'steady': 2, 'mun': 3, 'paypilot': 2, 'pairly': 2, 'haunted': 2, 'secondlook': 2, 'occupancy': 3, 'smash': 2, 'tracknector': 2, 'corso': 2},
 }
 
 def projects(which):
@@ -231,11 +236,11 @@ def projects(which):
     return sec('Projects', body +
         '<div class="note">Source code available <a href="mailto:' + EMAIL + '?subject=Source%20code%20request" style="color:#263654;font-weight:700">on request</a> · more projects at rsk0110.github.io/s2rkportfolio</div>')
 
-HACKS = [('FormulaTech Hacks — Winner (Ampere)', '2026'), ('Reddit Game of the Day (submitted)', '2026'), ('SafeSpace Hacks (submitted)', '2026'), ('SLAY Hacks (submitted)', '2026'), ('Silicon Valley Buildathon (submitted)', '2026'), ('RevenueCat Shipaton', '2026'), ('OpenCV AI Competition (AWS)', '2026'),
+HACKS = [('FormulaTech Hacks — Winner (Ampere)', '2026'), ('Reddit Game of the Day (submitted)', '2026'), ('SafeSpace Hacks (submitted)', '2026'), ('SLAY Hacks (submitted)', '2026'), ('Silicon Valley Buildathon (submitted)', '2026'), ('Kiroween (submitted)', '2026'), ('RevenueCat Shipaton', '2026'), ('OpenCV AI Competition (AWS)', '2026'),
          ('Nebius x NVIDIA Global AI Hackathon', '2026'), ('IBM BOB 2.0 Hackathon', '2026'), ('DPS MIS Doha Hackathon', '2025'),
          ('Birla School Hackathon — Qatar', '2024'), ('CMU Qatar Hackathon', '2023')]
 def hackathons(title='Hackathons'):
-    return sec(title, '<div class="hack">' + ''.join(f'<div>{e(a)}<span>{b}</span></div>' for a, b in HACKS) + '</div><div class="note"><b>12 hackathons · 5 won · 1 organised</b></div>')
+    return sec(title, '<div class="hack">' + ''.join(f'<div>{e(a)}<span>{b}</span></div>' for a, b in HACKS) + '</div><div class="note"><b>13 hackathons · 5 won · 1 organised</b></div>')
 
 WATERLOO = sec('Waterloo Teams', item('WARG — Waterloo Aerial Robotics Group', '2026', 'Autonomy team · Embedded Flight Software team') +
     item('UW Orbital · UW Game Dev', '2026', 'Student satellite design team · built beginner-level games') +
