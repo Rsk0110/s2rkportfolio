@@ -494,6 +494,7 @@
                   <li>Emergency roll-call: one button opens a full-screen, printable view of how many people are still inside, per door</li>
                   <li>Daily Excel reports (summary, hourly, events) saved automatically, optionally to a shared folder</li>
                   <li>Any phone can become a door sensor: scan a QR code, point the camera at the doorway, and crossings show up on the dashboard</li>
+                  <li>Radio sensing tab: a live ceiling view of a wide sliding door watched by an overhead radar (simulated until hardware arrives), with each person drawn as a dot with a trail</li>
                 </ul>
               </div>
               <div>
@@ -505,6 +506,7 @@
                   <li>Camera sensor runs person detection in the browser (TensorFlow.js COCO-SSD) and tracks people across an adjustable line; video never leaves the phone, only "in"/"out" is sent</li>
                   <li>Three kinds of links from one secret key (camera sensor, read-only display, admin); devices connect over the same Wi-Fi or through a Cloudflare tunnel</li>
                   <li>Picks up the day's count from the saved events after a restart instead of resetting to 0</li>
+                  <li>Radar door mode tracks people by position across a counting line, so groups walking side by side, people passing in opposite directions and people who turn back are handled; it only reads the door's open signal, never controls it (48 tests in total)</li>
                 </ul>
               </div>
             </div>
@@ -958,6 +960,15 @@
    "items": [
     { "f": "occ-connect-device.jpg", "c": "Connect a device: a link and QR code turn any phone into a door sensor or a live display" },
     { "f": "occ-camera-sensor.jpg", "c": "Camera sensor page with the adjustable in/out line (shown here on a browser test feed)" }
+   ]
+  },
+  {
+   "title": "Radar for wide doors (simulated)",
+   "cls": "two",
+   "dir": "images/occupancy-counter/",
+   "items": [
+    { "f": "occ-radar.jpg", "c": "Live doorway view: a simulated overhead radar tracks a person walking out through the Lobby sliding door" },
+    { "f": "occ-radar-mobile.jpg", "c": "The radar view on a phone" }
    ]
   }
  ],

@@ -176,7 +176,8 @@ PROJECTS = [
             'Dashboard compares today with the same weekday over the last 4 weeks and forecasts the rest of the day; adds a busiest-hours heatmap, capacity alerts and an emergency roll-call view.',
             "Tracks its own accuracy from hand counts and empty-building nights; restores the day's count from the SQLite event log after a restart; daily Excel reports written with no external libraries.",
             'Phone camera sensor joined by QR code: in-browser person detection (TensorFlow.js) counts line crossings and sends only in/out, never video; role-based access links (sensor, read-only, admin).',
-            'Sensor simulator covering edge cases (turning back, tailgating, held doors) plus 39 unit tests, so the system is testable before any hardware.']),
+            'Overhead-radar mode for wide sliding doors (simulated): tracks positions across a counting line to count groups and opposite-direction crossings, shown in a live doorway view.',
+            'Sensor simulator covering edge cases (turning back, tailgating, held doors) plus 48 unit tests, so the system is testable before any hardware.']),
     dict(key='lanternlight', date='Nov 2026', title='Lanternlight', stack='TypeScript · React · Tailwind · Hono · Redis · Devvit',
          sub='Reddit Game of the Day hackathon entry (submitted): daily puzzle game on Devvit Web', bullets=[
             "Daily mirror-and-lantern puzzle for Reddit: a seeded generator builds each day's board, and an exhaustive solver over every reachable mirror arrangement sets the true minimum taps (par).",
