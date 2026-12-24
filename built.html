@@ -175,7 +175,7 @@
         <h1>What I've <span class="gradient-text">built</span></h1>
         <p>Web apps, tools and hackathon projects — what each one does, why I made it, and how it's put together.</p>
         <div class="stats">
-          <div class="card stat"><div class="num gradient-text">15</div><div class="lbl">Projects built</div></div>
+          <div class="card stat"><div class="num gradient-text">16</div><div class="lbl">Projects built</div></div>
           <div class="card stat"><div class="num gradient-text">13</div><div class="lbl">Hackathons</div></div>
           <div class="card stat"><div class="num gradient-text">5</div><div class="lbl">Hackathon wins</div></div>
           <div class="card stat"><div class="num gradient-text">3</div><div class="lbl">Games shipped</div></div>
@@ -360,6 +360,35 @@
             <div data-gallery="steady"></div>
             <div class="chips"><span class="chip">JavaScript</span><span class="chip">HTML/CSS</span><span class="chip">DeviceMotion API</span><span class="chip">Web Audio</span><span class="chip">PWA</span><span class="chip">Unit testing</span></div>
             <div class="build-links"><a class="btn btn-primary btn-sm" href="https://rsk0110.github.io/steady/" target="_blank" rel="noopener">Try it live ↗</a><a class="btn btn-ghost btn-sm" href="https://devpost.com/software/second-look-omvktc" target="_blank" rel="noopener">View on Devpost ↗</a><button class="btn btn-ghost btn-sm" data-request="Steady">🔒 Request source code</button></div>
+          </article>
+
+          <article class="card build reveal" id="next-air-sensor">
+            <div class="build-top"><span class="kind">Web App · Hackathon · In progress</span><span class="chip">GenHacks</span></div>
+            <h3>Next Air Sensor</h3>
+            <p class="lead">Where should a city put its next air-quality sensor? Pick Delhi or Toronto, see who lives far from a known PM2.5 sensor, and get a ranked list of new sites with a plain reason for each. Being built for GenHacks 2026 (Healthcare &amp; Environmental track); the pipeline and map work, and it isn't submitted yet.</p>
+            <div class="cols">
+              <div>
+                <h4>What it does</h4>
+                <ul>
+                  <li>Tells the story as you scroll, with one dot for every 10,000 people: an estimated 7.8 million of 25.2 million people in and around Delhi live more than 3 km from a known sensor</li>
+                  <li>Shows who is left out: by its estimates, 41% of people in Delhi's poorest quarter of areas live that far away, against 26% in the richest</li>
+                  <li>Adds up to 20 suggested sensors one by one on a map while the share of people covered climbs; the list downloads as a CSV</li>
+                  <li><b>Beat the tool</b>: place five sensors yourself and compare your picks with the optimiser's. A neighbourhood search gives the distance to the nearest known sensor</li>
+                </ul>
+              </div>
+              <div>
+                <h4>How it's built</h4>
+                <ul>
+                  <li>Python pipeline (NumPy, pandas, Rasterio) that joins OpenAQ and Sensor.Community sensors, WorldPop population, wealth or deprivation data and OpenStreetMap roads and industry on a 1 km grid</li>
+                  <li>Each cell is scored by population, vulnerability and closeness to traffic or industry; sites are picked by greedy facility location, which guarantees at least about 63% of the best possible improvement</li>
+                  <li>A robustness script changes the weights and sensor range: at least 7 of the top 10 sites stay within 2 km of the original picks in both cities. 12 pytest tests cover the scoring, optimiser and data cleaning</li>
+                  <li>Static front end in plain JavaScript with Leaflet and canvas, and a section on its limits: it doesn't measure or predict pollution, and the wealth and population figures are modelled</li>
+                </ul>
+              </div>
+            </div>
+            <div data-gallery="next-air-sensor"></div>
+            <div class="chips"><span class="chip">Python</span><span class="chip">NumPy</span><span class="chip">pandas</span><span class="chip">Rasterio</span><span class="chip">JavaScript</span><span class="chip">Leaflet</span><span class="chip">pytest</span></div>
+            <div class="build-links"><button class="btn btn-primary btn-sm" data-request="Next Air Sensor">🔒 Request source code</button></div>
           </article>
 
           <article class="card build reveal" id="paypilot">
@@ -907,6 +936,21 @@
     { "f": "pa-drawer.jpg", "c": "The Lonely socks drawer" },
     { "f": "pa-home.jpg", "c": "Take a photo, choose one, or try a sample pile" },
     { "f": "pa-mobile.jpg", "c": "On a phone" }
+   ]
+  }
+ ],
+ "next-air-sensor": [
+  {
+   "title": "Screenshots",
+   "cls": "two",
+   "dir": "images/next-air-sensor/",
+   "items": [
+    { "f": "na-map.jpg", "c": "Delhi: ten suggested sites over unmet need, each with its reason" },
+    { "f": "na-start.jpg", "c": "The opening: one dot for every 10,000 people, dark if far from a sensor" },
+    { "f": "na-cause.jpg", "c": "The same people lined up from richest to poorest areas" },
+    { "f": "na-game.jpg", "c": "Beat the tool: your five sensors (green) against the optimiser's (black)" },
+    { "f": "na-toronto.jpg", "c": "The same pipeline run on Toronto" },
+    { "f": "na-mobile.jpg", "c": "On a phone" }
    ]
   }
  ],

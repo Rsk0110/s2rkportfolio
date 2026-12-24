@@ -100,7 +100,7 @@ CONTACT = h2('Contact') + rows([
     ('Location', 'Waterloo, Ontario')])
 SKILL_ROWS = [
     ('Languages', 'Python, JavaScript, TypeScript, GDScript, C, SQL, HTML, CSS'),
-    ('Frameworks', 'React, Vite, Tailwind CSS, FastAPI, Node.js, Express, Hono, Godot 4, Zustand, MediaPipe, Tesseract.js'),
+    ('Frameworks', 'React, Vite, Tailwind CSS, FastAPI, Node.js, Express, Hono, Godot 4, Zustand, MediaPipe, Tesseract.js, NumPy, pandas'),
     ('Tools', 'Git, GitHub Actions, SQLite, IndexedDB, Render, Redis, Reddit Devvit, Claude API, PayPal REST APIs, PWAs')]
 SKILLS = h2('Skills') + rows(SKILL_ROWS)
 CERT_LIST = [
@@ -198,6 +198,10 @@ PROJECTS = [
             'Finds and pairs socks in one photo with classic computer vision on raw pixels: an interpolated grid model of the floor colour with per-sock shadow correction, connected components, then colour, texture and shape descriptors per sock.',
             'Pairs chosen to minimise total distance, exactly for up to 16 socks (dynamic programming over subsets) and greedily with 2-swap improvement above that; weak matches are left unpaired instead of forced.',
             '28 tests on generated piles with known answers, including shadows and touching socks; 5 wrong pairs across 180 hard-scene piles (900 pairs), as unsure socks are left unpaired rather than guessed.']),
+    dict(key='nextair', date='Dec 2026 – Present', title='Next Air Sensor (in progress)', stack='Python · NumPy · pandas · Rasterio · JavaScript · Leaflet',
+         sub='GenHacks 2026 project (in progress): where a city should put its next air-quality sensors', bullets=[
+            'Python pipeline that joins open sensor, population, wealth/deprivation and OpenStreetMap data on a 1 km grid for Delhi and Toronto, then ranks new air-sensor sites with greedy facility location and a plain reason for each.',
+            'Interactive Leaflet map and scrolling data story showing who lives far from a known sensor, with a challenge mode that scores your picks against the optimiser; pytest tests and a robustness check on the scoring assumptions.']),
     dict(key='haunted', date='Dec 2026', title='Haunted Headcount', stack='Python · SQLite · JavaScript · TensorFlow.js · Kiro',
          sub='Kiroween 2026 entry (submitted, Frankenstein category): automatic building headcount with phones as door sensors', bullets=[
             'Turns any phone into a door sensor: in-browser person detection (TensorFlow.js COCO-SSD) tracks people across a user-drawn line and sends only IN/OUT, never images.',
@@ -228,7 +232,7 @@ RESUME_PROJECTS = {   # project key -> number of bullets shown
     'general':   {'circuitguard': 3, 'whisper': 3, 'mun': 3, 'occupancy': 2},
     'coop':      {'circuitguard': 3, 'whisper': 3, 'mun': 3, 'occupancy': 2},
     'hackathon': {'circuitguard': 3, 'whisper': 3, 'smash': 2, 'mun': 2, 'occupancy': 2},
-    'full':      {'circuitguard': 3, 'whisper': 3, 'daydream': 2, 'lanternlight': 2, 'pip': 2, 'steady': 2, 'mun': 3, 'paypilot': 2, 'pairly': 2, 'haunted': 2, 'secondlook': 2, 'occupancy': 3, 'smash': 2, 'tracknector': 2, 'corso': 2},
+    'full':      {'circuitguard': 3, 'whisper': 3, 'daydream': 2, 'lanternlight': 2, 'pip': 1, 'steady': 1, 'nextair': 2, 'mun': 2, 'paypilot': 2, 'pairly': 1, 'haunted': 1, 'secondlook': 1, 'occupancy': 2, 'smash': 1, 'tracknector': 1, 'corso': 1},
 }
 
 def projects(which):
@@ -375,8 +379,10 @@ interests = h2('Interests') + ul(['Basketball: house captain, national-level CBS
 vol = sec('Volunteering', item('Student Volunteer, CMU-Qatar MindCraft Workshop', 'Nov 2024', '', ['Assisted students with robotics and technology activities.']) +
           item('Student Volunteer, Embassy of India International Day of Yoga', 'Jun 2024'))
 p1 = page(header(TAG_MAIN) + side([h2('About Me'), para(about_full), CONTACT, SKILLS, WATERLOO_SIDE]) +
-          main(f'{EDU}{projects("full")}{hackathons()}', 'p1', 1.0))
-p2 = page(side([CERTS, ACH_FULL, interests], 'p2') + main(f'{leadership(True)}{vol}{certificates()}', 'p2', 1.0))
+          main(f'{EDU}{projects("full")}', 'p1', 1.0))
+# Hackathons sit in the page 2 sidebar: page 1 clips anything that doesn't fit at the minimum zoom.
+hack_list = h2('Hackathons') + ul([f'{a}, {b}' for a, b in HACKS]) + para('13 hackathons · 5 won · 1 organised')
+p2 = page(side([CERTS, ACH_FULL, hack_list, interests], 'p2') + main(f'{leadership(True)}{vol}{certificates()}', 'p2', 1.0))
 fullcv = doc('Rushil Barve — Full CV', [p1, p2])
 
 def write_all():
