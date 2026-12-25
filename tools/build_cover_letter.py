@@ -53,9 +53,19 @@ FOCUS = {
 
 LEADERSHIP = ('Outside of code, I have spent the last few years organizing and leading people. As Director of my '
               "school's Model UN program I ran conferences and trained delegates, I led operations for the 25th-anniversary "
-              'DPSDQ MUN and marketing for a TEDxYouth event, and I have competed in eight hackathons, winning five. '
+              'DPSDQ MUN and marketing for a TEDxYouth event, and I have competed in {n_hacks} hackathons, winning {n_won}. '
               'At Waterloo I am a member of the WARG autonomy and embedded flight software teams. I am comfortable '
               'picking up unfamiliar tools quickly, asking good questions, and owning a piece of work from start to finish.')
+
+
+def hack_counts():
+    """Hackathon totals, taken from the resume data so the letter never goes stale."""
+    words = 'zero one two three four five six seven eight nine ten eleven twelve'.split()
+    m = re.search(r'(\d+) hackathons?, (\d+) won', jk.HACK_LINE)
+    n, w = (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+    if max(n, w) >= len(words):  # keep both as digits rather than mixing '13' with 'five'
+        return str(n), str(w)
+    return words[n], words[w]
 
 
 def letter(a):
@@ -68,7 +78,7 @@ def letter(a):
         f'and I am excited to apply for the {role} position for the {term} co-op term. I am drawn to {company} because of {why}, '
         f'and I would love to contribute while learning from your team.',
         FOCUS[a.focus],
-        LEADERSHIP,
+        LEADERSHIP.format(n_hacks=hack_counts()[0], n_won=hack_counts()[1]),
         f'Thank you for considering my application. My resume is attached, and you can see my projects, screenshots and '
         f'live demos at rsk0110.github.io/s2rkportfolio. I would welcome the chance to talk about how I could contribute '
         f'to {company} this {a.term or "[Term]"}.',

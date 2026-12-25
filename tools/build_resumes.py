@@ -234,6 +234,9 @@ RESUME_PROJECTS = {   # project key -> number of bullets shown
     'hackathon': {'circuitguard': 3, 'whisper': 3, 'smash': 2, 'mun': 2, 'occupancy': 2},
     'full':      {'circuitguard': 3, 'whisper': 3, 'daydream': 2, 'lanternlight': 2, 'pip': 1, 'steady': 1, 'nextair': 2, 'mun': 2, 'paypilot': 2, 'pairly': 1, 'haunted': 1, 'secondlook': 1, 'occupancy': 2, 'smash': 1, 'tracknector': 1, 'corso': 1},
 }
+# The Designed CV always lists every project (in PROJECTS order): 2 bullets for the headline projects, 1 for the rest.
+_TOP = {'circuitguard': 2}
+RESUME_PROJECTS['full'] = {p['key']: _TOP.get(p['key'], 1) for p in PROJECTS}
 
 def projects(which):
     by = {p['key']: p for p in PROJECTS}

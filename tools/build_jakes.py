@@ -73,16 +73,19 @@ HACK_LINE = ('13 hackathons, 5 won, 1 organised: FormulaTech Hacks 2026 (Waterlo
 
 # Which sections each version gets. Projects use data.RESUME_PROJECTS (key -> bullet count).
 VERSIONS = {
-    # projects: key -> bullets shown; exp: number of leadership roles; exp_bullets: bullets per role
+    # projects: key -> bullets shown ('*' = every project in build_resumes.PROJECTS order, with that many bullets
+    # unless listed); exp: number of leadership roles; exp_bullets: bullets per role.
+    # One-pagers feature the strongest and most recent work; revisit them whenever a notable project lands.
     'Rushil_Barve_Resume': dict(title='Resume', exp=3, exp_bullets=1, awards='short', certs=False, extra=False,
-        projects={'circuitguard': 3, 'whisper': 3, 'mun': 2, 'occupancy': 2}),
-    'Rushil_Barve_Coop_Resume': dict(title='Co-op Resume', exp=4, exp_bullets=1, awards='short', certs=True, extra=False,
-        projects={'circuitguard': 3, 'whisper': 2, 'mun': 2, 'occupancy': 1}),
+        projects={'circuitguard': 2, 'paypilot': 2, 'nextair': 2, 'pip': 1, 'whisper': 1}),
+    'Rushil_Barve_Coop_Resume': dict(title='Co-op Resume', exp=3, exp_bullets=1, awards='short', certs=True, extra=False,
+        projects={'circuitguard': 2, 'paypilot': 2, 'nextair': 1, 'pip': 1, 'whisper': 1}),
     'Rushil_Barve_Hackathon_Resume': dict(title='Hackathon Resume', exp=2, exp_bullets=1, awards='hack', certs=False, extra=False,
-        projects={'circuitguard': 3, 'whisper': 2, 'smash': 2, 'mun': 1, 'occupancy': 1}),
-    'Rushil_Barve_Full_CV': dict(title='Full CV', exp=None, exp_bullets=None, awards='full', certs=True, extra=True, pages=2,
-        projects={'circuitguard': 3, 'whisper': 3, 'daydream': 2, 'lanternlight': 2, 'pip': 1, 'steady': 2, 'mun': 3, 'paypilot': 2, 'secondlook': 1, 'occupancy': 3, 'smash': 2, 'tracknector': 1, 'corso': 1}),
+        projects={'circuitguard': 2, 'haunted': 2, 'pairly': 2, 'pip': 1, 'steady': 1, 'nextair': 1}),
+    'Rushil_Barve_Full_CV': dict(title='Full CV', exp=None, exp_bullets=None, awards='full', certs=True, extra=True, pages=3,
+        projects={'*': 2, 'circuitguard': 3, 'whisper': 3, 'paypilot': 3, 'occupancy': 3, 'tracknector': 1, 'corso': 1}),
 }
+
 
 
 def awards(kind):
@@ -95,6 +98,11 @@ def awards(kind):
 
 def projects(which):
     by = {p['key']: p for p in data.PROJECTS}
+    if '*' in which:  # every project, in the curated PROJECTS order
+        return [(p, which.get(p['key'], which['*'])) for p in data.PROJECTS]
+    missing = [k for k in which if k not in by]
+    if missing:
+        print('  WARNING: unknown project keys in VERSIONS:', missing)
     return [(by[k], n) for k, n in which.items() if k in by]
 
 

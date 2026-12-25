@@ -29,7 +29,7 @@ RESUMES = {
     "Rushil_Barve_Resume": ("general", 1),
     "Rushil_Barve_Coop_Resume": ("coop", 1),
     "Rushil_Barve_Hackathon_Resume": ("hackathon", 1),
-    "Rushil_Barve_Full_CV": ("full-cv", 2),
+    "Rushil_Barve_Full_CV": ("full-cv", 3),
     "Rushil_Barve_Designed_CV": ("designed", 2),
 }
 BROWSERS = [
