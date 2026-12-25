@@ -199,7 +199,7 @@ PROJECTS = [
             'Pairs chosen to minimise total distance, exactly for up to 16 socks (dynamic programming over subsets) and greedily with 2-swap improvement above that; weak matches are left unpaired instead of forced.',
             '28 tests on generated piles with known answers, including shadows and touching socks; 5 wrong pairs across 180 hard-scene piles (900 pairs), as unsure socks are left unpaired rather than guessed.']),
     dict(key='nextair', date='Dec 2026 – Present', title='Next Air Sensor (in progress)', stack='Python · NumPy · pandas · Rasterio · JavaScript · Leaflet',
-         sub='GenHacks 2026 project (in progress): where a city should put its next air-quality sensors', bullets=[
+         sub='GenHacks 2026 project · live on GitHub Pages: where a city should put its next air-quality sensors', bullets=[
             'Python pipeline that joins open sensor, population, wealth/deprivation and OpenStreetMap data on a 1 km grid for Delhi and Toronto, then ranks new air-sensor sites with greedy facility location and a plain reason for each.',
             'Interactive Leaflet map and scrolling data story showing who lives far from a known sensor, with a challenge mode that scores your picks against the optimiser; pytest tests and a robustness check on the scoring assumptions.']),
     dict(key='haunted', date='Dec 2026', title='Haunted Headcount', stack='Python · SQLite · JavaScript · TensorFlow.js · Kiro',

@@ -365,7 +365,7 @@
           <article class="card build reveal" id="next-air-sensor">
             <div class="build-top"><span class="kind">Web App · Hackathon · In progress</span><span class="chip">GenHacks</span></div>
             <h3>Next Air Sensor</h3>
-            <p class="lead">Where should a city put its next air-quality sensor? Pick Delhi or Toronto, see who lives far from a known PM2.5 sensor, and get a ranked list of new sites with a plain reason for each. Being built for GenHacks 2026 (Healthcare &amp; Environmental track); the pipeline and map work, and it isn't submitted yet.</p>
+            <p class="lead">Where should a city put its next air-quality sensor? Pick Delhi or Toronto, see who lives far from a known PM2.5 sensor, and get a ranked list of new sites with a plain reason for each. Being built for GenHacks 2026 (Healthcare &amp; Environmental track); the map is live online, and it isn't submitted yet.</p>
             <div class="cols">
               <div>
                 <h4>What it does</h4>
@@ -381,14 +381,14 @@
                 <ul>
                   <li>Python pipeline (NumPy, pandas, Rasterio) that joins OpenAQ and Sensor.Community sensors, WorldPop population, wealth or deprivation data and OpenStreetMap roads and industry on a 1 km grid</li>
                   <li>Each cell is scored by population, vulnerability and closeness to traffic or industry; sites are picked by greedy facility location, which guarantees at least about 63% of the best possible improvement</li>
-                  <li>A robustness script changes the weights and sensor range: at least 7 of the top 10 sites stay within 2 km of the original picks in both cities. 12 pytest tests cover the scoring, optimiser and data cleaning</li>
+                  <li>A robustness script changes the weights and sensor range: at least 7 of the top 10 sites stay within 2 km of the original picks in both cities. 13 pytest tests cover the scoring, optimiser and data cleaning</li>
                   <li>Static front end in plain JavaScript with Leaflet and canvas, and a section on its limits: it doesn't measure or predict pollution, and the wealth and population figures are modelled</li>
                 </ul>
               </div>
             </div>
             <div data-gallery="next-air-sensor"></div>
             <div class="chips"><span class="chip">Python</span><span class="chip">NumPy</span><span class="chip">pandas</span><span class="chip">Rasterio</span><span class="chip">JavaScript</span><span class="chip">Leaflet</span><span class="chip">pytest</span></div>
-            <div class="build-links"><button class="btn btn-primary btn-sm" data-request="Next Air Sensor">🔒 Request source code</button></div>
+            <div class="build-links"><a class="btn btn-primary btn-sm" href="https://rsk0110.github.io/next-air-sensor/" target="_blank" rel="noopener">Try it live ↗</a><button class="btn btn-ghost btn-sm" data-request="Next Air Sensor">🔒 Request source code</button></div>
           </article>
 
           <article class="card build reveal" id="paypilot">
