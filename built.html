@@ -176,7 +176,7 @@
         <p>Web apps, tools and hackathon projects — what each one does, why I made it, and how it's put together.</p>
         <div class="stats">
           <div class="card stat"><div class="num gradient-text">16</div><div class="lbl">Projects built</div></div>
-          <div class="card stat"><div class="num gradient-text">13</div><div class="lbl">Hackathons</div></div>
+          <div class="card stat"><div class="num gradient-text">14</div><div class="lbl">Hackathons</div></div>
           <div class="card stat"><div class="num gradient-text">5</div><div class="lbl">Hackathon wins</div></div>
           <div class="card stat"><div class="num gradient-text">3</div><div class="lbl">Games shipped</div></div>
         </div>
@@ -363,16 +363,16 @@
           </article>
 
           <article class="card build reveal" id="next-air-sensor">
-            <div class="build-top"><span class="kind">Web App · Hackathon · In progress</span><span class="chip">GenHacks</span></div>
+            <div class="build-top"><span class="kind">Web App · Hackathon · Submitted</span><span class="chip">GenHacks 2026</span></div>
             <h3>Next Air Sensor</h3>
-            <p class="lead">Where should a city put its next air-quality sensor? Pick Delhi or Toronto, see who lives far from a known PM2.5 sensor, and get a ranked list of new sites with a plain reason for each. Being built for GenHacks 2026 (Healthcare &amp; Environmental track); the map is live online, and it isn't submitted yet.</p>
+            <p class="lead">Where should a city put its next air-quality sensor? Pick Delhi or Toronto, see who lives far from a known PM2.5 sensor, and get a ranked list of new sites with a plain reason for each. Built solo for GenHacks 2026 (Healthcare &amp; Environmental track) and submitted; results come after judging. The map is live online.</p>
             <div class="cols">
               <div>
                 <h4>What it does</h4>
                 <ul>
                   <li>Tells the story as you scroll, with one dot for every 10,000 people: an estimated 7.8 million of 25.2 million people in and around Delhi live more than 3 km from a known sensor</li>
                   <li>Shows who is left out: by its estimates, 41% of people in Delhi's poorest quarter of areas live that far away, against 26% in the richest</li>
-                  <li>Adds up to 20 suggested sensors one by one on a map while the share of people covered climbs; the list downloads as a CSV</li>
+                  <li>Adds up to 20 suggested sensors one by one on a map while the share of people covered climbs. By its estimates, ten would bring about 3.8 million more people in and around Delhi within 3 km of one; the list downloads as a CSV</li>
                   <li><b>Beat the tool</b>: place five sensors yourself and compare your picks with the optimiser's. A neighbourhood search gives the distance to the nearest known sensor</li>
                 </ul>
               </div>
@@ -388,7 +388,7 @@
             </div>
             <div data-gallery="next-air-sensor"></div>
             <div class="chips"><span class="chip">Python</span><span class="chip">NumPy</span><span class="chip">pandas</span><span class="chip">Rasterio</span><span class="chip">JavaScript</span><span class="chip">Leaflet</span><span class="chip">pytest</span></div>
-            <div class="build-links"><a class="btn btn-primary btn-sm" href="https://rsk0110.github.io/next-air-sensor/" target="_blank" rel="noopener">Try it live ↗</a><button class="btn btn-ghost btn-sm" data-request="Next Air Sensor">🔒 Request source code</button></div>
+            <div class="build-links"><a class="btn btn-primary btn-sm" href="https://rsk0110.github.io/next-air-sensor/" target="_blank" rel="noopener">Try it live ↗</a><a class="btn btn-ghost btn-sm" href="https://devpost.com/software/next-air-sensor" target="_blank" rel="noopener">View on Devpost ↗</a><a class="btn btn-ghost btn-sm" href="https://youtu.be/6yatJCWrFN4" target="_blank" rel="noopener">Watch the demo ↗</a><button class="btn btn-ghost btn-sm" data-request="Next Air Sensor">🔒 Request source code</button></div>
           </article>
 
           <article class="card build reveal" id="paypilot">
@@ -721,6 +721,7 @@
     // Hackathon list — edit here
     const HACKS = [
       { name: "FormulaTech Hacks", yr: "2026", meta: "University of Waterloo", win: true },
+      { name: "GenHacks", yr: "2026", meta: "Online · Next Air Sensor (submitted)" },
       { name: "Kiroween", yr: "2026", meta: "Online · Haunted Headcount (submitted)" },
       { name: "Silicon Valley Buildathon", yr: "2026", meta: "Online · Pairly (submitted)" },
       { name: "SLAY Hacks", yr: "2026", meta: "Online · Pip (submitted)" },
@@ -951,6 +952,15 @@
     { "f": "na-game.jpg", "c": "Beat the tool: your five sensors (green) against the optimiser's (black)" },
     { "f": "na-toronto.jpg", "c": "The same pipeline run on Toronto" },
     { "f": "na-mobile.jpg", "c": "On a phone" }
+   ]
+  },
+  {
+   "title": "From the demo video",
+   "cls": "two",
+   "dir": "images/next-air-sensor/",
+   "items": [
+    { "f": "na-video-delhi.jpg", "c": "Delhi in 3D: orange blocks are people more than 3 km from a known sensor" },
+    { "f": "na-video-ten.jpg", "c": "Ten new sensors: about 3.8 million more people within 3 km of one" }
    ]
   }
  ],

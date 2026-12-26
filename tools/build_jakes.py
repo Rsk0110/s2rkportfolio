@@ -67,8 +67,8 @@ LEADERSHIP_EXTRA = [
     ('CMU-Qatar MindCraft Workshop · Embassy of India', 'Jun – Nov 2024', 'Student Volunteer', 'Doha, Qatar', ['Assisted students with robotics activities; volunteered at the International Day of Yoga.']),
 ]
 
-HACK_LINE = ('13 hackathons, 5 won, 1 organised: FormulaTech Hacks 2026 (Waterloo; Winner, Ampere: AI for Motor Safety), '
-             'Reddit Game of the Day, SafeSpace Hacks, SLAY Hacks, Silicon Valley Buildathon and Kiroween (submitted), RevenueCat Shipaton, OpenCV AI Competition (AWS), Nebius x NVIDIA Global AI Hackathon, IBM BOB 2.0 (all 2026), '
+HACK_LINE = ('14 hackathons, 5 won, 1 organised: FormulaTech Hacks 2026 (Waterloo; Winner, Ampere: AI for Motor Safety), '
+             'Reddit Game of the Day, SafeSpace Hacks, SLAY Hacks, Silicon Valley Buildathon, Kiroween and GenHacks (submitted), RevenueCat Shipaton, OpenCV AI Competition (AWS), Nebius x NVIDIA Global AI Hackathon, IBM BOB 2.0 (all 2026), '
              'DPS MIS Doha (2025), Birla School (2024), CMU Qatar (2023).')
 
 # Which sections each version gets. Projects use data.RESUME_PROJECTS (key -> bullet count).
@@ -81,7 +81,7 @@ VERSIONS = {
     'Rushil_Barve_Coop_Resume': dict(title='Co-op Resume', exp=3, exp_bullets=1, awards='short', certs=True, extra=False,
         projects={'circuitguard': 2, 'paypilot': 2, 'nextair': 1, 'pip': 1, 'whisper': 1}),
     'Rushil_Barve_Hackathon_Resume': dict(title='Hackathon Resume', exp=2, exp_bullets=1, awards='hack', certs=False, extra=False,
-        projects={'circuitguard': 2, 'haunted': 2, 'pairly': 2, 'pip': 1, 'steady': 1, 'nextair': 1}),
+        projects={'circuitguard': 2, 'nextair': 2, 'haunted': 2, 'pairly': 1, 'pip': 1, 'steady': 1}),
     'Rushil_Barve_Full_CV': dict(title='Full CV', exp=None, exp_bullets=None, awards='full', certs=True, extra=True, pages=3,
         projects={'*': 2, 'circuitguard': 3, 'whisper': 3, 'paypilot': 3, 'occupancy': 3, 'tracknector': 1, 'corso': 1}),
 }

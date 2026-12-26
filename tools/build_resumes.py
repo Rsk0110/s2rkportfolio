@@ -198,8 +198,8 @@ PROJECTS = [
             'Finds and pairs socks in one photo with classic computer vision on raw pixels: an interpolated grid model of the floor colour with per-sock shadow correction, connected components, then colour, texture and shape descriptors per sock.',
             'Pairs chosen to minimise total distance, exactly for up to 16 socks (dynamic programming over subsets) and greedily with 2-swap improvement above that; weak matches are left unpaired instead of forced.',
             '28 tests on generated piles with known answers, including shadows and touching socks; 5 wrong pairs across 180 hard-scene piles (900 pairs), as unsure socks are left unpaired rather than guessed.']),
-    dict(key='nextair', date='Dec 2026 – Present', title='Next Air Sensor (in progress)', stack='Python · NumPy · pandas · Rasterio · JavaScript · Leaflet',
-         sub='GenHacks 2026 project · live on GitHub Pages: where a city should put its next air-quality sensors', bullets=[
+    dict(key='nextair', date='Dec 2026', title='Next Air Sensor', stack='Python · NumPy · pandas · Rasterio · JavaScript · Leaflet',
+         sub='GenHacks 2026 entry (submitted): where a city should put its next air-quality sensors · live on GitHub Pages', bullets=[
             'Python pipeline that joins open sensor, population, wealth/deprivation and OpenStreetMap data on a 1 km grid for Delhi and Toronto, then ranks new air-sensor sites with greedy facility location and a plain reason for each.',
             'Interactive Leaflet map and scrolling data story showing who lives far from a known sensor, with a challenge mode that scores your picks against the optimiser; pytest tests and a robustness check on the scoring assumptions.']),
     dict(key='haunted', date='Dec 2026', title='Haunted Headcount', stack='Python · SQLite · JavaScript · TensorFlow.js · Kiro',
@@ -244,11 +244,11 @@ def projects(which):
     return sec('Projects', body +
         '<div class="note">Source code available <a href="mailto:' + EMAIL + '?subject=Source%20code%20request" style="color:#263654;font-weight:700">on request</a> · more projects at rsk0110.github.io/s2rkportfolio</div>')
 
-HACKS = [('FormulaTech Hacks — Winner (Ampere)', '2026'), ('Reddit Game of the Day (submitted)', '2026'), ('SafeSpace Hacks (submitted)', '2026'), ('SLAY Hacks (submitted)', '2026'), ('Silicon Valley Buildathon (submitted)', '2026'), ('Kiroween (submitted)', '2026'), ('RevenueCat Shipaton', '2026'), ('OpenCV AI Competition (AWS)', '2026'),
+HACKS = [('FormulaTech Hacks — Winner (Ampere)', '2026'), ('Reddit Game of the Day (submitted)', '2026'), ('SafeSpace Hacks (submitted)', '2026'), ('SLAY Hacks (submitted)', '2026'), ('Silicon Valley Buildathon (submitted)', '2026'), ('Kiroween (submitted)', '2026'), ('GenHacks (submitted)', '2026'), ('RevenueCat Shipaton', '2026'), ('OpenCV AI Competition (AWS)', '2026'),
          ('Nebius x NVIDIA Global AI Hackathon', '2026'), ('IBM BOB 2.0 Hackathon', '2026'), ('DPS MIS Doha Hackathon', '2025'),
          ('Birla School Hackathon — Qatar', '2024'), ('CMU Qatar Hackathon', '2023')]
 def hackathons(title='Hackathons'):
-    return sec(title, '<div class="hack">' + ''.join(f'<div>{e(a)}<span>{b}</span></div>' for a, b in HACKS) + '</div><div class="note"><b>13 hackathons · 5 won · 1 organised</b></div>')
+    return sec(title, '<div class="hack">' + ''.join(f'<div>{e(a)}<span>{b}</span></div>' for a, b in HACKS) + '</div><div class="note"><b>14 hackathons · 5 won · 1 organised</b></div>')
 
 WATERLOO = sec('Waterloo Teams', item('WARG — Waterloo Aerial Robotics Group', '2026', 'Autonomy team · Embedded Flight Software team') +
     item('UW Orbital · UW Game Dev', '2026', 'Student satellite design team · built beginner-level games') +
@@ -384,7 +384,7 @@ vol = sec('Volunteering', item('Student Volunteer, CMU-Qatar MindCraft Workshop'
 p1 = page(header(TAG_MAIN) + side([h2('About Me'), para(about_full), CONTACT, SKILLS, WATERLOO_SIDE]) +
           main(f'{EDU}{projects("full")}', 'p1', 1.0))
 # Hackathons sit in the page 2 sidebar: page 1 clips anything that doesn't fit at the minimum zoom.
-hack_list = h2('Hackathons') + ul([f'{a}, {b}' for a, b in HACKS]) + para('13 hackathons · 5 won · 1 organised')
+hack_list = h2('Hackathons') + ul([f'{a}, {b}' for a, b in HACKS]) + para('14 hackathons · 5 won · 1 organised')
 p2 = page(side([CERTS, ACH_FULL, hack_list, interests], 'p2') + main(f'{leadership(True)}{vol}{certificates()}', 'p2', 1.0))
 fullcv = doc('Rushil Barve — Full CV', [p1, p2])
 
